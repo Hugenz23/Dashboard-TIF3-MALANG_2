@@ -37,6 +37,32 @@
     white-space: nowrap;
     vertical-align: middle;
   }
+  /* Hover baris & sticky kolom kiri */
+  .dd-table tbody tr:hover td {
+    background-color: rgba(30, 41, 59, 0.9);
+  }
+  .dd-sticky-no {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: #1e293b;
+  }
+  .dd-sticky-case {
+    position: sticky;
+    left: 45px;
+    z-index: 5;
+    background: #1e293b;
+    box-shadow: 2px 0 6px rgba(2, 6, 23, 0.45);
+  }
+  .dd-table thead th.dd-sticky-no {
+    z-index: 15;
+    background: #0f172a;
+  }
+  .dd-table thead th.dd-sticky-case {
+    z-index: 15;
+    background: #0f172a;
+    box-shadow: 2px 0 6px rgba(2, 6, 23, 0.65);
+  }
   .dd-nowrap {
     white-space: nowrap;
     vertical-align: middle !important;
@@ -46,6 +72,7 @@
     max-width: 250px;
     width: 230px;
     cursor: pointer;
+    transition: background-color 0.15s ease;
   }
   .dd-case-text {
     display: -webkit-box;
@@ -59,6 +86,8 @@
     word-break: break-word;
   }
   .dd-case-cell.is-expanded {
+    background-color: #0f172a !important;
+    border-left: 3px solid #38bdf8;
     max-width: 380px;
     width: auto;
   }
@@ -72,6 +101,10 @@
     margin-top: 4px;
     font-size: 0.68rem;
     color: #60a5fa;
+  }
+  .dd-case-cell.is-expanded .dd-case-hint {
+    color: #38bdf8;
+    font-weight: 600;
   }
   .dd-day-cell {
     min-width: 34px;
@@ -87,6 +120,29 @@
   .dd-today-col {
     outline: 2px solid #3b82f6;
     outline-offset: -2px;
+  }
+  /* State aktif chip checkbox */
+  .dd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .dd-chip:hover {
+    border-color: #64748b;
+  }
+  .dd-chip.is-checked {
+    background-color: rgba(59, 130, 246, 0.18);
+    border-color: #60a5fa;
+    color: #ffffff;
+    font-weight: 600;
   }
   .dd-badge-done {
     background: rgba(16, 185, 129, 0.15);
@@ -186,16 +242,7 @@
     </div>
   </div>
 
-  <!-- Filter Bar -->
-  <div class="dd-card p-4 flex flex-wrap justify-between items-center gap-4">
-    <div class="relative flex-1 min-w-[240px]">
-      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-      <input type="text" id="dd-search" placeholder="Cari agenda, PIC, atau keterangan..."
-        class="w-full bg-slate-900 border border-slate-700 text-white py-2 pl-10 pr-3.5 rounded-lg outline-none text-sm focus:border-blue-500">
-    </div>
-
-    <div class="flex gap-3 items-center flex-wrap">
-     <!-- Filter Bar (Checkbox) -->
+  <!-- Filter Bar (Checkbox) -->
   <div class="dd-card p-4 space-y-3">
     <div class="flex flex-wrap justify-between items-center gap-3">
       <div class="relative flex-1 min-w-[240px]">
@@ -210,22 +257,22 @@
       </button>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1 border-t border-slate-800/80 text-xs">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80 text-xs">
       <!-- Checkbox Status -->
       <div>
         <div class="text-slate-400 font-semibold uppercase tracking-wider mb-1.5">
           <i class="fa-solid fa-circle-check mr-1 text-blue-400"></i> Filter Status (bisa pilih lebih dari 1)
         </div>
         <div id="dd-status-checks" class="flex flex-wrap gap-2">
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 cursor-pointer hover:border-red-400/60">
+          <label class="dd-chip">
             <input type="checkbox" value="DUE_TODAY" class="dd-cb-status accent-red-500 rounded">
             <span>Due Hari Ini</span>
           </label>
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 cursor-pointer hover:border-amber-400/60">
+          <label class="dd-chip">
             <input type="checkbox" value="PENDING" class="dd-cb-status accent-amber-500 rounded">
             <span>Pending</span>
           </label>
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 cursor-pointer hover:border-emerald-400/60">
+          <label class="dd-chip">
             <input type="checkbox" value="DONE" class="dd-cb-status accent-emerald-500 rounded">
             <span>Done</span>
           </label>
@@ -253,8 +300,6 @@
       <span id="dd-notif-active" class="text-[11px] text-blue-300/90 font-medium">Semua data ditampilkan</span>
     </div>
   </div>
-    </div>
-  </div>
 
   <!-- Matrix Table -->
   <div class="dd-card overflow-hidden">
@@ -262,8 +307,8 @@
       <table class="dd-table">
         <thead>
           <tr>
-            <th rowspan="2" style="width: 45px;">No</th>
-            <th rowspan="2" style="min-width: 210px; max-width: 250px; width: 230px; text-align: left;">Agenda / Case</th>
+            <th rowspan="2" class="dd-sticky-no" style="width: 45px;">No</th>
+            <th rowspan="2" class="dd-sticky-case" style="min-width: 210px; max-width: 250px; width: 230px; text-align: left;">Agenda / Case</th>
             <th rowspan="2" style="min-width: 120px;">Type</th>
             <th rowspan="2" style="min-width: 110px;">PIC</th>
             <th rowspan="2" style="min-width: 95px;">Status</th>
@@ -382,20 +427,12 @@
         .replace(/"/g, "&quot;");
     }
 
-    function populateTypeFilter(types) {
-      const select = document.getElementById("dd-filter-type");
-      if (!select) return;
-      const currentVal = select.value || "ALL";
-      select.innerHTML = `<option value="ALL">Semua Type</option>`;
-      (types || []).forEach((t) => {
-        const opt = document.createElement("option");
-        opt.value = t;
-        opt.textContent = t;
-        select.appendChild(opt);
+    function syncChipActiveStates() {
+      document.querySelectorAll("#dd-status-checks label, #dd-type-checks label").forEach((lbl) => {
+        lbl.classList.add("dd-chip");
+        const cb = lbl.querySelector("input[type='checkbox']");
+        lbl.classList.toggle("is-checked", Boolean(cb && cb.checked));
       });
-      if (Array.from(select.options).some((o) => o.value === currentVal)) {
-        select.value = currentVal;
-      }
     }
 
     function renderSummary(data) {
@@ -456,10 +493,10 @@
 
         return `
           <tr>
-            <td class="dd-nowrap" style="text-align:center;">${escapeHtml(item.no || "-")}</td>
-            <td class="dd-case-cell" title="Klik untuk buka/tutup teks penuh">
+            <td class="dd-nowrap dd-sticky-no" style="text-align:center;">${escapeHtml(item.no || "-")}</td>
+            <td class="dd-case-cell dd-sticky-case" title="Klik untuk buka/tutup teks penuh">
               <div class="dd-case-text">${agendaSafe}</div>
-              <span class="dd-case-hint">Klik untuk buka/tutup</span>
+              <span class="dd-case-hint">Klik untuk buka penuh</span>
             </td>
             <td class="dd-nowrap" style="text-align:center;"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-xs">${escapeHtml(item.type || "-")}</span></td>
             <td class="dd-nowrap" style="text-align:center;">${escapeHtml(item.pic || "-")}</td>
@@ -487,12 +524,14 @@
       container.innerHTML = list.map((t) => {
         const checkedAttr = previouslyChecked.includes(t) ? "checked" : "";
         return `
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 cursor-pointer hover:border-cyan-400/60">
+          <label class="dd-chip">
             <input type="checkbox" value="${escapeHtml(t)}" class="dd-cb-type accent-cyan-400 rounded" ${checkedAttr}>
             <span>${escapeHtml(t)}</span>
           </label>
         `;
       }).join("");
+
+      syncChipActiveStates();
     }
 
     function updateFilterNotification(filteredCount, totalCount, selectedStatuses, selectedTypes, searchQuery) {
@@ -518,6 +557,7 @@
     }
 
     function applyFilters() {
+      syncChipActiveStates();
       const q = (document.getElementById("dd-search")?.value || "").toLowerCase().trim();
       const selectedStatuses = Array.from(document.querySelectorAll(".dd-cb-status:checked")).map((cb) => cb.value);
       const selectedTypes = Array.from(document.querySelectorAll(".dd-cb-type:checked")).map((cb) => cb.value);
@@ -584,7 +624,7 @@
       modal.classList.toggle("flex", show);
     }
 
-    // <-- LETAKKAN / UBAH DI SINI (di bagian event listener)
+    // Event delegation untuk expand/collapse teks agenda
     document.getElementById("dd-tbody")?.addEventListener("click", (e) => {
       const cell = e.target.closest(".dd-case-cell");
       if (!cell) return;
@@ -601,6 +641,7 @@
     document.getElementById("dd-status-checks")?.addEventListener("change", applyFilters);
     document.getElementById("dd-type-checks")?.addEventListener("change", applyFilters);
     document.getElementById("dd-btn-reset-filter")?.addEventListener("click", resetFilters);
+    document.getElementById("dd-btn-refresh")?.addEventListener("click", loadDueDate);
 
     document.getElementById("dd-btn-open-modal")?.addEventListener("click", () => {
       const msg = document.getElementById("dd-form-msg");
