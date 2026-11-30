@@ -33,9 +33,14 @@
     }
 
     setActiveNav(key);
+    document.title = `${cfg.title} | Dashboard Operasional`;
     if (pushHash) window.location.hash = "#" + key;
 
-    container.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-xl p-5 text-slate-400 animate-pulse">Memuat ${cfg.title}...</div>`;
+    container.innerHTML = `
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 text-slate-400 flex items-center gap-3">
+        <i class="fa-solid fa-circle-notch fa-spin text-blue-400"></i>
+        <span>Memuat ${cfg.title}...</span>
+      </div>`;
 
     try {
       const res = await fetch(`${cfg.file}?v=${Date.now()}`);
@@ -48,7 +53,15 @@
         await window[cfg.initFn]();
       }
     } catch (err) {
-      container.innerHTML = `<div class="bg-slate-900 border border-red-800 rounded-xl p-5 text-red-400">Error: ${err.message}</div>`;
+      container.innerHTML = `
+        <div class="bg-slate-900 border border-red-800 rounded-xl p-5 space-y-3">
+          <div class="text-red-400 font-semibold">Error: ${err.message}</div>
+          <button type="button" id="router-retry-btn"
+            class="px-3.5 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-200 text-xs font-semibold inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-right"></i> Coba Lagi
+          </button>
+        </div>`;
+      document.getElementById("router-retry-btn")?.addEventListener("click", () => loadMenu(key, false));
     }
   }
 
