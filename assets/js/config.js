@@ -16,6 +16,11 @@ window.APP_CONFIG = {
       title: "Due Date Pekerjaan",
       file: "pages/due-date-pekerjaan.html",
       initFn: "initDueDatePekerjaan"
+    },
+    gamas: {
+      title: "GAMAS",
+      file: "pages/gamas.html",
+      initFn: "initGamas"
     }
   }
 };
