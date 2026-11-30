@@ -6,6 +6,7 @@
   <title>Dashboard Operasional Terpadu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js](https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js)"></script> <!-- UNTUK FITUR INPORT/EXPORT .xls--->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row">
@@ -56,6 +57,12 @@
         class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left text-slate-300 hover:bg-slate-800 transition">
         <i class="fa-solid fa-calendar-check w-4 text-center"></i>
         <span>Due Date Pekerjaan</span>
+      </button>
+    <!-- TAMBAH MENU GAMAS -->
+      <button type="button" data-menu="gamas"
+        class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left text-slate-300 hover:bg-slate-800 transition">
+        <i class="fa-solid fa-network-wired w-4 text-center"></i>
+        <span>GAMAS</span>
       </button>
     </nav>
 
