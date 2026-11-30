@@ -8,13 +8,35 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row">
+
+  <!-- Top Bar Mobile -->
+  <header class="md:hidden flex items-center justify-between bg-slate-900 border-b border-slate-800 px-4 py-3 sticky top-0 z-30">
+    <div>
+      <div class="text-[10px] uppercase tracking-wider text-blue-400 font-semibold">Operasional</div>
+      <div class="text-sm font-bold">Web Terpadu</div>
+    </div>
+    <button id="mobile-menu-btn" type="button"
+      class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+      aria-label="Buka menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- Overlay Mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden"></div>
 
   <!-- SIDEBAR 3 MENU -->
-  <aside class="w-64 shrink-0 bg-slate-900 border-r border-slate-800 p-4 flex flex-col">
-    <div class="px-2 pb-4 mb-4 border-b border-slate-800">
-      <div class="text-xs uppercase tracking-wider text-blue-400 font-semibold">Operasional</div>
-      <div class="text-lg font-bold">Web Terpadu</div>
+  <aside id="main-sidebar"
+    class="fixed md:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-slate-900 border-r border-slate-800 p-4 flex flex-col -translate-x-full md:translate-x-0 transition-transform duration-200">
+    <div class="px-2 pb-4 mb-4 border-b border-slate-800 flex items-center justify-between">
+      <div>
+        <div class="text-xs uppercase tracking-wider text-blue-400 font-semibold">Operasional</div>
+        <div class="text-lg font-bold">Web Terpadu</div>
+      </div>
+      <button id="close-sidebar-btn" type="button" class="md:hidden text-slate-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <nav class="space-y-1 flex-1">
@@ -36,10 +58,14 @@
         <span>Due Date Pekerjaan</span>
       </button>
     </nav>
+
+    <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-500 px-2">
+      Cloud Dashboard • GAS &amp; GitHub Pages
+    </div>
   </aside>
 
   <!-- KONTEN DINAMIS PER MENU -->
-  <main class="flex-1 p-6 min-w-0">
+  <main class="flex-1 p-4 md:p-6 min-w-0">
     <div id="app-content" class="space-y-4">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 text-slate-400">
         Memuat halaman...
@@ -49,5 +75,29 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/router.js"></script>
+  <script>
+    (function () {
+      const sidebar = document.getElementById("main-sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      const openBtn = document.getElementById("mobile-menu-btn");
+      const closeBtn = document.getElementById("close-sidebar-btn");
+
+      function setSidebarOpen(isOpen) {
+        if (!sidebar || !overlay) return;
+        sidebar.classList.toggle("-translate-x-full", !isOpen);
+        overlay.classList.toggle("hidden", !isOpen);
+      }
+
+      openBtn?.addEventListener("click", () => setSidebarOpen(true));
+      closeBtn?.addEventListener("click", () => setSidebarOpen(false));
+      overlay?.addEventListener("click", () => setSidebarOpen(false));
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".nav-btn") && window.innerWidth < 768) {
+          setSidebarOpen(false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
